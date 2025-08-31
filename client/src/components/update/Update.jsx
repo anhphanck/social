@@ -46,19 +46,18 @@ const Update = ({ setOpenUpdate, user }) => {
   );
 
   const handleClick = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    //TODO: find a better way to get image URL
-    
-    let coverUrl;
-    let profileUrl;
-    coverUrl = cover ? await upload(cover) : user.coverPic;
-    profileUrl = profile ? await upload(profile) : user.profilePic;
-    
-    mutation.mutate({ ...texts, coverPic: coverUrl, profilePic: profileUrl });
-    setOpenUpdate(false);
-    setCover(null);
-    setProfile(null);
+  let coverUrl;
+  let profileUrl;
+  coverUrl = cover ? await upload(cover) : user.coverPic;
+  profileUrl = profile ? await upload(profile) : user.profilePic;
+
+  mutation.mutate({ ...texts, coverPic: coverUrl, profilePic: profileUrl });
+  setOpenUpdate(false);
+  setCover(null);
+  setProfile(null);
+};
 
   return (
     <div className="update">
